@@ -2,8 +2,6 @@
 
 Quick fixes for **missing APIs** detected on the Join page.
 
----
-
 ## Support Matrix
 
 | API | Firefox | Safari |
@@ -15,28 +13,26 @@ Quick fixes for **missing APIs** detected on the Join page.
 | **MediaStreamTrackProcessor** | ❗ Partial support | ❗ Partial support |
 > Use the latest browser version.
 
----
 
-## Critical vs Non-Critical Errors
+## Critical vs. Non-Critical Errors
 
-### Critical (must fix to join)
-Seen on the Join page or Console.
+### Critical (Must fix to join)
+Seen on the Join page or in the Console.
 
 | Message / Symptom | Why it blocks | What to do |
 |---|---|---|
-| `WebTransport is not available` / `TypeError: WebTransport is not a constructor` | Transport cannot connect | **Firefox:** enable flag below. **Safari:** enable Feature Flag below or use Safari Technology Preview. |
-| Video never starts and `VideoDecoder/VideoEncoder` is undefined | WebCodecs missing | Enable WebCodecs flag below. |
+| `WebTransport is not available` / `TypeError: WebTransport is not a constructor` | Transport cannot connect | **Firefox:** Enable the flag. **Safari:** Enable the Feature Flag or use Safari Technology Preview. |
+| Video never starts and `VideoDecoder/VideoEncoder` is undefined | WebCodecs missing | Enable the WebCodecs flag. |
 | `AudioWorklet` missing (after `AudioContext` exists) | Audio pipeline cannot initialize | Ensure `AudioContext` is available. Safari may use `webkitAudioContext`. |
 | `ReadableStream` undefined | Stream plumbing fails | Update the browser. Both should have it. |
 
-### Non-Critical (join works, features limited)
-These do **not** block joining, but some functionality (like camera publishing) will be disabled.
+### Non-Critical (Joining works, features are limited)
+These do **not** block joining, but some functionality will not work.
 
 | Message / Symptom | Effect | What to do |
 |---|---|---|
 | `MediaStreamTrackProcessor` missing | You can **join and view streams**, but **video publishing (camera/screen sharing)** will not work. | Supported in Chrome 94+, partially in Safari and Firefox. See compatibility: [Can I Use – MediaStreamTrackProcessor](https://caniuse.com/?search=MediaStreamTrackProcessor). |
 
----
 
 ## Enable WebTransport
 
@@ -49,17 +45,16 @@ These do **not** block joining, but some functionality (like camera publishing) 
 - MDN WebTransport: https://developer.mozilla.org/en-US/docs/Web/API/WebTransport
 
 ### 🍎 Safari
-1. **Settings** → **Advanced** → enable **Show Develop menu in menu bar**  
-2. **Develop** → **Feature Flags** → enable **WebTransport**  
+1. **Settings** → **Advanced** → enable **Show features for web developers**  
+2. **Settings** → **Feature Flags** → enable **WebTransport**  
 3. Restart
 
-**Refs:**  
+**References:**  
 - Safari Technology Preview notes: https://developer.apple.com/safari/technology-preview/release-notes/  
 - Can I Use (WebTransport): https://caniuse.com/webtransport
 
 > If your stable Safari lacks these flags, install **Safari Technology Preview**.
 
----
 
 ## Enable WebCodecs
 
@@ -74,9 +69,9 @@ These do **not** block joining, but some functionality (like camera publishing) 
 - MDN WebCodecs: https://developer.mozilla.org/en-US/docs/Web/API/WebCodecs_API
 
 ### 🍎 Safari
-**Develop** → **Feature Flags** → enable **WebCodecs**. Restart.
+1. **Settings** → **Feature Flags** → enable **WebCodecs**
+2. Restart
 
----
 
 ## Report Issues
 
